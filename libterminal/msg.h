@@ -1,7 +1,7 @@
 #ifndef MSG_H
 #define MSG_H
 
-#include "defs.h"
+#include <libterminal/defs.h>
 
 #define send_raw(data) (send(RAW | (Data_t)(data)))
 

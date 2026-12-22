@@ -19,23 +19,22 @@ After cloning the parent repository, initialize its submodules with:
 
   git submodule update --init --recursive
 
-Add the submodule directory to the compiler's include path:
+The library headers use angle-bracket includes (`<...>`), not quoted includes
+(`"..."`). Configure the compiler's include search path with `-I` pointing to
+the directory containing `libterminal.h` (the submodule root). This is
+required so both your source files and the library's own headers can resolve
+the public header paths:
 
   gcc -Ithird_party/libterminal -c example.c
 
-Then include the complete public API through the umbrella header:
+Always include the headers with angle brackets:
 
   #include <libterminal.h>
 
-Or include only the part needed by the translation unit:
+Use the umbrella header for the complete API, or include only the needed part:
 
   #include <libterminal/defs.h>
   #include <libterminal/msg.h>
-
-You can also include only specific headers, such as
-`#include <libterminal/defs.h>` or `#include <libterminal/msg.h>`.
-Use the directory containing `libterminal.h` as the include path; for the
-submodule path above, that is `-Ithird_party/libterminal`.
 
 Available headers
 -----------------
